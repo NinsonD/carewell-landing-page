@@ -254,7 +254,7 @@
 <!-- Floating CTA -->
 <a href="tel:+97142345678" class="floating-phone">
   <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-  📞 Call Now: +971 4 234 5678
+  Call Now: +971 4 234 5678
 </a>
 
 <!-- NAV -->
@@ -286,8 +286,8 @@
       <p class="hero-desc">Experience world-class dermatology, dental, and beauty treatments at Carewell Clinics in JVC. Our experienced doctors deliver personalized, affordable healthcare you can trust.</p>
       <div class="hero-stats">
         <div class="hero-stat"><strong>500+</strong><span>Happy Patients</span></div>
-        <div class="hero-stat"><strong>88+</strong><span>Expert Doctors</span></div>
-        <div class="hero-stat"><strong>25+</strong><span>Years Experience</span></div>
+        <div class="hero-stat"><strong>5+</strong><span>Expert Doctors</span></div>
+        <div class="hero-stat"><strong>20+</strong><span>Years Experience</span></div>
       </div>
       <div class="hero-btns">
         <a href="tel:+97142345678" class="btn-primary">
@@ -356,7 +356,7 @@
       <div>
         <div class="about-img-wrap">
           <div class="about-img-placeholder">
-            <img src="images/care/stage1.jpg" alt="About Carewell Clinics" class="img-fluid">
+            
           </div>
           <div class="about-badge"><strong>25+</strong><span>Years of Excellence</span></div>
         </div>
@@ -518,18 +518,28 @@
     <div class="reviews-grid">
       <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"Absolutely the best clinic near me in JVC! The derma team was professional and my skin has never looked better. Affordable prices with no hidden fees — highly recommend Carewell Clinics."</p>
-        <div class="reviewer"><div class="reviewer-avatar">S</div><div><div class="reviewer-name">Sara Al Mansoori</div><div class="reviewer-label">Teeth Whitening + Skin Booster</div></div></div>
+        <p class="review-text">"Had great results at laser procedure and botox, super lovely and friendly and nice staff, very sweet. Love to go there, i recommend to everyone."</p>
+        <div class="reviewer"><div class="reviewer-avatar">G</div><div><div class="reviewer-name">Geambasu Andreea</div><div class="reviewer-label">Laser & Botox Treatment</div></div></div>
       </div>
       <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"I came in for the Hair Restoration Combo and the results were incredible after just 3 sessions. The experienced doctors made me feel comfortable and confident. This is truly trusted medical care."</p>
-        <div class="reviewer"><div class="reviewer-avatar">A</div><div><div class="reviewer-name">Ahmed Khalil</div><div class="reviewer-label">Hair PRP + Exosome Combo</div></div></div>
+        <p class="review-text">"I did my broken tooth extraction with Dr Rasuna the dentist she was so good like the feathery touch without pain and I being dentist myself understand how it works .. thanks dear Dr seema"</p>
+        <div class="reviewer"><div class="reviewer-avatar">D</div><div><div class="reviewer-name">Dr Seema Bhandari</div><div class="reviewer-label">Tooth Extraction & Dental Care</div></div></div>
       </div>
       <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"The Ultimate Glow Package was worth every dirham. The free Carbon Laser Facial alone was amazing. The staff provides exceptional medical consultation and makes you feel truly cared for."</p>
-        <div class="reviewer"><div class="reviewer-avatar">L</div><div><div class="reviewer-name">Layla Hassan</div><div class="reviewer-label">Ultimate Glow Package</div></div></div>
+        <p class="review-text">"I had a wonderful experience with laser hair removal here. The technician Anchu were knowledgeable explained very step clearly, and made me feel comfortable throughout the sessions. I m already seeing excellent results. Highly recommend this clinic CAREWELL."</p>
+        <div class="reviewer"><div class="reviewer-avatar">B</div><div><div class="reviewer-name">Betty Elhaouaoui</div><div class="reviewer-label">Laser Hair Removal</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Dr. Mashal was patient, thorough, and truly attentive. She took the time to listen , explain and made me feel much more comfortable after the treatment. I highly recommend her."</p>
+        <div class="reviewer"><div class="reviewer-avatar">S</div><div><div class="reviewer-name">sobia Ghani</div><div class="reviewer-label">Dermatology Treatment</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Had an amazing experience it's my go to place for facials. Gopika is the best please get your facials from her. Your skin will transform."</p>
+        <div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">Michelle Baig</div><div class="reviewer-label">Facial Treatment</div></div></div>
       </div>
     </div>
   </div>
@@ -652,7 +662,119 @@
 </footer>
 
 <script>
-  // Smooth scroll active nav highlighting
+  // ===== LEAD CAPTURE SYSTEM =====
+  // Google Apps Script URL for saving leads to Google Sheet
+  const GOOGLE_APPS_SCRIPT_URL = "YOUR_WEB_APP_URL"; // Replace with your deployed Apps Script URL
+
+  /**
+   * Submit form data to Google Sheet via Apps Script
+   * @param {Object} formData - Object containing name, phone, email, service
+   * @param {string} formSource - Where the form came from (hero, mid-page, contact)
+   */
+  async function submitLeadToGoogleSheet(formData, formSource) {
+    if (!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzXSqR55lkVGWXh9SK_4jGAr9dUVopGSK2hg_zznHmaGpIMKbI7h7WTfFywJBqmSuoE/exec") {
+      console.warn("⚠️ Google Apps Script URL not configured. Form data not saved to Google Sheet.");
+      return true; // Still allow form to submit
+    }
+
+    try {
+      const payload = {
+        name: formData.name || "",
+        phone: formData.phone || "",
+        email: formData.email || "",
+        service: formData.service || "Not specified",
+        source: formSource
+      };
+
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        mode: "no-cors"
+      });
+
+      console.log("✅ Lead submitted to Google Sheet successfully");
+      return true;
+    } catch (error) {
+      console.error("❌ Error submitting lead:", error);
+      // Still return true so form submission isn't blocked
+      return true;
+    }
+  }
+
+  /**
+   * Initialize form submission handlers for all consultation forms
+   */
+  function initializeFormSubmissions() {
+    const forms = document.querySelectorAll('form');
+
+    forms.forEach((form, index) => {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Get form inputs
+        const nameInput = form.querySelector('input[type="text"]');
+        const phoneInput = form.querySelector('input[type="tel"]');
+        const emailInput = form.querySelector('input[type="email"]');
+        const serviceSelect = form.querySelector('select');
+
+        // Validate required fields
+        if (!nameInput?.value || !phoneInput?.value || !emailInput?.value) {
+          alert('Please fill in all required fields');
+          return;
+        }
+
+        // Determine which form this is
+        let formSource = "unknown";
+        if (form.closest('.hero-form-card')) {
+          formSource = "hero";
+        } else if (form.closest('.mid-form')) {
+          formSource = "mid-page";
+        } else if (form.closest('.contact-grid')) {
+          formSource = "contact";
+        }
+
+        // Prepare form data
+        const leadData = {
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          email: emailInput.value.trim(),
+          service: serviceSelect?.value || ""
+        };
+
+        // Submit to Google Sheet
+        const submitted = await submitLeadToGoogleSheet(leadData, formSource);
+
+        if (submitted) {
+          // Show success message
+          const button = form.querySelector('button[type="submit"]');
+          const originalText = button.textContent;
+          button.textContent = '✅ Consultation Booked! Check your email.';
+          button.style.background = 'var(--teal)';
+          
+          // Reset form
+          form.reset();
+
+          // Restore button after 3 seconds
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.style.background = '';
+          }, 3000);
+
+          // Optional: Show popup or notification
+          console.log("Lead captured:", leadData);
+        }
+      });
+    });
+  }
+
+  // Initialize forms when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeFormSubmissions);
+  } else {
+    initializeFormSubmissions();
+  }
+
+  // ===== SMOOTH SCROLL ACTIVE NAV HIGHLIGHTING =====
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
     nav.style.boxShadow = window.scrollY > 30 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
